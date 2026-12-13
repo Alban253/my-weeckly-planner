@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Weekly Planner</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #eae6df;
+    font-family: Arial, sans-serif;
+    color: #39352f;
+}
+
+.planner {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+    background: #fffdf8;
+    border: 1px solid #ded5c8;
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid #b9a58b;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    letter-spacing: 5px;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #9b8973;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.date {
+    text-align: right;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.date input {
+    border: none;
+    border-bottom: 1px solid #b9a58b;
+    background: transparent;
+    padding: 5px;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.day {
+    border: 1px solid #d8cbb9;
+    padding: 12px;
+    min-height: 145px;
+}
+
+.day h3 {
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    color: #8d755c;
+}
+
+textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    resize: vertical;
+    min-height: 85px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #39352f;
+    outline: none;
+}
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.section {
+    border: 1px solid #d8cbb9;
+    padding: 15px;
+    min-height: 160px;
+}
+
+.section h3 {
+    font-family: Georgia, serif;
+    color: #8d755c;
+    font-size: 16px;
+}
+
+.section textarea {
+    min-height: 100px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.todo-item input[type="text"] {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid #e8dfd3;
+    background: transparent;
+    padding: 5px;
+    outline: none;
+}
+
+.todo-item input[type="checkbox"] {
+    accent-color: #9b8973;
+}
+
+.add-button, .print-button {
+    cursor: pointer;
+    padding: 10px 15px;
+    border: 1px solid #b9a58b;
+}
+
+.add-button {
+    margin-top: 10px;
+    background: transparent;
+    color: #8d755c;
+}
+
+.print-button {
+    display: block;
+    margin: 25px auto 0;
+    background: #8d755c;
+    color: white;
+}
+
+#save-status {
+    text-align: center;
+    color: #8d755c;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .planner {
+        border: none;
+        max-width: none;
+    }
+
+    .print-button, .add-button, #save-status {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .planner {
+        padding: 20px;
+    }
+
+    .days, .bottom {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="planner">
+
+<header>
+    <h1>MY WEEKLY PLANNER</h1>
+    <div class="subtitle">PLAN YOUR WEEK • REACH YOUR GOALS</div>
+</header>
+
+<div class="date">
+    WEEK OF:
+    <input type="date" id="week-date">
+</div>
+
+<div class="days">
+
+    <div class="day">
+        <h3>MONDAY</h3>
+        <textarea id="monday" placeholder="Write your plans..."></textarea>
+    </div>
+
+    <div class="day">
+        <h3>TUESDAY</h3>
+        <textarea id="tuesday" placeholder="Write your plans..."></textarea>
+    </div>
+
+    <div class="day">
+        <h3>WEDNESDAY</h3>
+        <textarea id="wednesday" placeholder="Write your plans..."></textarea>
+    </div>
+
+    <div class="day">
+        <h3>THURSDAY</h3>
+        <textarea id="thursday" placeholder="Write your plans..."></textarea>
+    </div>
+
+    <div class="day">
+        <h3>FRIDAY</h3>
+        <textarea id="friday" placeholder="Write your plans..."></textarea>
+    </div>
+
+    <div class="day">
+        <h3>SATURDAY</h3>
+        <textarea id="saturday" placeholder="Write your plans..."></textarea>
+    </div>
+
+    <div class="day">
+        <h3>SUNDAY</h3>
+        <textarea id="sunday" placeholder="Write your plans..."></textarea>
+    </div>
+
+</div>
+
+<div class="bottom">
+
+    <div class="section">
+        <h3>WEEKLY GOALS</h3>
+        <textarea id="goals" placeholder="Write your weekly goals..."></textarea>
+    </div>
+
+    <div class="section">
+        <h3>TO DO LIST</h3>
+
+        <div id="todo-list"></div>
+
+        <button class="add-button" onclick="addTask()">
+            + Add a task
+        </button>
+    </div>
+
+</div>
+
+<div class="section" style="margin-top: 20px;">
+    <h3>MY NOTES</h3>
+    <textarea
+        id="notes"
+        placeholder="Write your important notes here..."
+    ></textarea>
+</div>
+<div id="save-status">Your planner is ready.</div>
+
+<button class="print-button" onclick="window.print()">
+    PRINT MY PLANNER
+</button>
+
+</div>
+
+<script>
+const storageKey = "myWeeklyPlannerData";
+
+const fields = [
+    "week-date",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+    "goals",
+    "notes"
+];
+
+const todoList = document.getElementById("todo-list");
+
+function savePlanner() {
+    const data = {};
+
+    fields.forEach(id => {
+        data[id] = document.getElementById(id).value;
+    });
+
+    data.tasks = Array.from(
+        todoList.querySelectorAll(".todo-item")
+    ).map(item => ({
+        text: item.querySelector(".task-text").value,
+        checked: item.querySelector(".task-check").checked
+    }));
+
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        document.getElementById("save-status").textContent =
+            "✓ Automatically saved!";
+    } catch (error) {
+        document.getElementById("save-status").textContent =
+            "Unable to save. Check your browser storage.";
+    }
+}
+
+function addTask(text = "", checked = false) {
+    const task = document.createElement("div");
+    task.className = "todo-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "task-check";
+    checkbox.checked = checked;
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "task-text";
+    input.placeholder = "Your task...";
+    input.value = text;
+
+    checkbox.addEventListener("change", savePlanner);
+    input.addEventListener("input", savePlanner);
+
+    task.appendChild(checkbox);
+    task.appendChild(input);
+    todoList.appendChild(task);
+
+    savePlanner();
+}
+
+function loadPlanner() {
+    let data = {};
+
+    try {
+        data = JSON.parse(localStorage.getItem(storageKey)) || {};
+    } catch (error) {
+        data = {};
+    }
+
+    fields.forEach(id => {
+        if (data[id] !== undefined) {
+            document.getElementById(id).value = data[id];
+        }
+    });
+
+    if (Array.isArray(data.tasks)) {
+        data.tasks.forEach(task => {
+            addTask(task.text || "", !!task.checked);
+        });
+    } else {
+        addTask();
+        addTask();
+        addTask();
+    }
+
+    savePlanner();
+}
+
+fields.forEach(id => {
+    document.getElementById(id).addEventListener("input", savePlanner);
+    document.getElementById(id).addEventListener("change", savePlanner);
+});
+
+loadPlanner();
+</script>
+
+</body>
+</html>
